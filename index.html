@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopEase E-Commerce</title>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="E.style.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="main-navbar">
+        <div class="navbar-container">
+            <div class="navbar-logo">
+                <a href="#">ShopEase<span>.</span></a>
+            </div>
+
+            <form class="navbar-search" id="navbar-search-form">
+                <div class="search-box">
+                    <input type="text" id="search-input" placeholder="Search for products, brands and more..." aria-label="Search">
+                    <button type="submit" class="search-btn" aria-label="Submit Search">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </button>
+                </div>
+            </form>
+
+            <div class="navbar-actions">
+                <button type="button" class="action-item" id="wishlist-nav-btn" data-action="open-wishlist" aria-label="View Wishlist">
+                    <div class="icon-badge-container">
+                        <i class="fa-regular fa-heart"></i>
+                        <span class="badge-count" id="wishlist-count">0</span>
+                    </div>
+                </button>
+                <button type="button" class="action-item" id="cart-nav-btn" data-action="open-cart" aria-label="View Shopping Cart">
+                    <div class="icon-badge-container">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                        <span class="badge-count" id="cart-count">0</span>
+                    </div>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero-section">
+        <div class="hero-container">
+            <div class="hero-content">
+                <span class="hero-subtitle">Exclusive Collection 2026</span>
+                <h1 class="hero-title">Discover the <br>Best Products</h1>
+                <p class="hero-description">Upgrade your lifestyle with our curated premium collections. Experience top-tier quality, seamless shopping, and fast worldwide delivery right to your doorstep.</p>
+                <div class="hero-actions">
+                    <a href="#featured-products" class="hero-btn btn-primary">
+                        Shop Now <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                    <a href="#categories-section" class="hero-btn btn-secondary">Explore More</a>
+                </div>
+            </div>
+
+            <div class="hero-banner">
+                <div class="image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=800&q=80" alt="New E-Commerce Collection Banner" class="hero-image">
+                    <div class="floating-badge">
+                        <span class="badge-discount">Up to 50% Off</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Categories Section -->
+    <!-- The item counts are filled in automatically by the script from the product data. -->
+    <section class="categories-section" id="categories-section">
+        <div class="categories-container">
+            <div class="section-header">
+                <h2 class="section-title">Shop by Category</h2>
+                <p class="section-subtitle">Explore our wide range of premium products tailored just for you</p>
+            </div>
+
+            <div class="categories-grid">
+                <a href="#featured-products" class="category-card" data-category="Electronics">
+                    <div class="category-icon-wrapper">
+                        <i class="fa-solid fa-laptop"></i>
+                    </div>
+                    <h3 class="category-name">Electronics</h3>
+                    <span class="category-items-count">&mdash;</span>
+                </a>
+
+                <a href="#featured-products" class="category-card" data-category="Fashion">
+                    <div class="category-icon-wrapper">
+                        <i class="fa-solid fa-shirt"></i>
+                    </div>
+                    <h3 class="category-name">Fashion</h3>
+                    <span class="category-items-count">&mdash;</span>
+                </a>
+
+                <a href="#featured-products" class="category-card" data-category="Home &amp; Living">
+                    <div class="category-icon-wrapper">
+                        <i class="fa-solid fa-couch"></i>
+                    </div>
+                    <h3 class="category-name">Home &amp; Living</h3>
+                    <span class="category-items-count">&mdash;</span>
+                </a>
+
+                <a href="#featured-products" class="category-card" data-category="Beauty &amp; Care">
+                    <div class="category-icon-wrapper">
+                        <i class="fa-solid fa-spa"></i>
+                    </div>
+                    <h3 class="category-name">Beauty &amp; Care</h3>
+                    <span class="category-items-count">&mdash;</span>
+                </a>
+
+                <a href="#featured-products" class="category-card" data-category="Sports">
+                    <div class="category-icon-wrapper">
+                        <i class="fa-solid fa-dumbbell"></i>
+                    </div>
+                    <h3 class="category-name">Sports</h3>
+                    <span class="category-items-count">&mdash;</span>
+                </a>
+
+                <a href="#featured-products" class="category-card" data-category="Accessories">
+                    <div class="category-icon-wrapper">
+                        <i class="fa-solid fa-glasses"></i>
+                    </div>
+                    <h3 class="category-name">Accessories</h3>
+                    <span class="category-items-count">&mdash;</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products Section -->
+    <!-- The product cards are NOT written here anymore. E.script.js draws them from data
+         (local demo data now, or from the server once API_BASE_URL is set). -->
+    <section class="featured-products" id="featured-products">
+        <div class="container">
+            <div class="section-header text-center">
+                <span class="section-subtitle">Hand-Picked Selection</span>
+                <h2 class="section-title">Featured Products</h2>
+                <p class="section-description">
+                    Explore our curated collection of top-rated products designed for everyday performance and style.
+                </p>
+            </div>
+
+            <div class="products-grid" id="products-grid" aria-live="polite" aria-busy="true">
+                <div class="products-status">
+                    <span class="spinner" aria-hidden="true"></span>
+                    <span>Loading products...</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Promotional Banner -->
+    <section class="promo-banner">
+        <div class="promo-container">
+            <div class="promo-content">
+                <span class="promo-badge">Limited Time Offer</span>
+                <h2 class="promo-title">
+                    Summer Sale <br>
+                    Up To <span>50% OFF</span>
+                </h2>
+                <p class="promo-description">
+                    Discover our premium collection with exclusive discounts.
+                    Shop your favorite products before the offer ends.
+                </p>
+                <a href="#featured-products" class="promo-btn">
+                    Shop Now
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <div class="promo-image">
+                <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=900&q=80" alt="Summer Collection">
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <a href="#" class="footer-logo">ShopEase<span>.</span></a>
+                <p>Curated premium products with fast, reliable delivery right to your door.</p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Shop</h4>
+                <ul>
+                    <li><a href="#categories-section">Categories</a></li>
+                    <li><a href="#featured-products">Featured Products</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Shipping &amp; Returns</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            &copy; <span id="footer-year">2026</span> ShopEase. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- Cart / Wishlist Drawer -->
+    <div class="drawer-overlay" id="drawer-overlay"></div>
+    <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" aria-hidden="true">
+        <div class="drawer-header">
+            <h2 id="drawer-title">Shopping Cart</h2>
+            <button type="button" class="drawer-close" id="drawer-close" data-action="close-drawer" aria-label="Close panel">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <div class="drawer-body" id="drawer-body"></div>
+        <div class="drawer-footer" id="drawer-footer"></div>
+    </aside>
+
+    <!-- Quick View Modal -->
+    <div class="modal-overlay" id="qv-overlay">
+        <div class="modal" id="qv-modal" role="dialog" aria-modal="true" aria-labelledby="qv-title">
+            <button type="button" class="modal-close" id="qv-close" data-action="close-quickview" aria-label="Close quick view">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="qv-body" id="qv-content"></div>
+        </div>
+    </div>
+
+    <!-- Toast message -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="E.script.js"></script>
+</body>
+</html>
